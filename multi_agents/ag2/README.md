@@ -30,6 +30,7 @@ Stages:
     pip install -r requirements.txt
     pip install -r multi_agents/ag2/requirements.txt
     ```
+   This runner uses AG2's legacy `autogen` API and requires AG2 0.x.
 2. Update env variables:
     ```bash
     export OPENAI_API_KEY={Your OpenAI API Key here}
@@ -45,7 +46,7 @@ To change the research query and customize the report, edit `multi_agents/ag2/ta
 
 ### Task.json contains the following fields:
 - `query` - The research query or task.
-- `model` - The OpenAI LLM to use for the agents.
+- `model` - The LLM to use for the agents. Leave it `null` to use `gpt-6-luna` on the native OpenAI API. The previous implicit model is kept for alternate providers or gateways; set a model your deployment supports. `STRATEGIC_LLM` still overrides the task's model. If an existing task explicitly pins `gpt-4o` on the native OpenAI API, update it before the [January 14, 2027 retirement](https://developers.openai.com/api/docs/deprecations).
 - `max_sections` - The maximum number of sections in the report. Each section is a subtopic of the research query.
 - `max_revisions` - Maximum reviewer/reviser loops per section.
 - `include_human_feedback` - If true, the user can provide feedback to the agents. If false, the agents will work autonomously.
