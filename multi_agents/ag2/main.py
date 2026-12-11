@@ -6,6 +6,7 @@ import uuid
 import json
 
 from multi_agents.ag2.agents import ChiefEditorAgent
+from multi_agents.ag2.model import default_task_model
 from gpt_researcher.utils.enum import Tone
 
 
@@ -30,6 +31,8 @@ def open_task() -> dict:
         task["model"] = model_name
     elif strategic_llm:
         task["model"] = strategic_llm
+    elif not task.get("model"):
+        task["model"] = default_task_model()
 
     return task
 
