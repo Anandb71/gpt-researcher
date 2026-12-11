@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Optional
 
 from autogen import ConversableAgent, GroupChat, GroupChatManager, UserProxyAgent
 
+from multi_agents.ag2.model import DEFAULT_OPENAI_MODEL, default_task_model
 from multi_agents.agents.utils.views import print_agent_output
 from multi_agents.agents.utils.utils import sanitize_filename
 from .editor import EditorAgent
@@ -41,16 +42,12 @@ class ChiefEditorAgent:
         return output_dir
 
     def _llm_config(self) -> Dict[str, Any]:
-        model_name = self.task.get("model") or "gpt-4o"
-        return {
-            "config_list": [
-                {
-                    "model": model_name,
-                    "api_type": "openai",
-                }
-            ],
-            "temperature": 0,
-        }
+        model_name = self.task.get("model") or default_task_model()
+        config = {"config_list": [{"model": model_name, "api_type": "openai"}]}
+        # Luna uses reasoning by default, which does not accept sampling overrides.
+        if model_name != DEFAULT_OPENAI_MODEL:
+            config["temperature"] = 0
+        return config
 
     def _initialize_ag2_team(self):
         llm_config = self._llm_config()
